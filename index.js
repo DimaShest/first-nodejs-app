@@ -1,9 +1,22 @@
 const yargs = require("yargs");
 const pkg = require("./package.json");
-const { addNote, removeNote, printNotes } = require("./notes.controller");
+const {
+  printNotes,
+  addNote,
+  updateNote,
+  removeNote,
+} = require("./notes.controller");
 const chalk = require("chalk");
 
 yargs.version(pkg.version);
+
+yargs.command({
+  command: "list",
+  describe: "Print all list",
+  handler() {
+    printNotes();
+  },
+});
 
 yargs.command({
   command: "add",
@@ -21,6 +34,26 @@ yargs.command({
 });
 
 yargs.command({
+  command: "edit",
+  describe: "edit note by id",
+  builder: {
+    id: {
+      type: "string",
+      describe: "Note id",
+      demandOption: true,
+    },
+    title: {
+      type: "string",
+      describe: "Note title",
+      demandOption: true,
+    },
+  },
+  handler({ id, title }) {
+    updateNote({ id, title });
+  },
+});
+
+yargs.command({
   command: "remove",
   describe: "Remove note by id",
   builder: {
@@ -32,14 +65,6 @@ yargs.command({
   },
   handler({ id }) {
     removeNote(id);
-  },
-});
-
-yargs.command({
-  command: "list",
-  describe: "Print all list",
-  handler() {
-    printNotes();
   },
 });
 
