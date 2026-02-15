@@ -29,6 +29,19 @@ async function removeNote(id) {
   console.log(chalk.bgRed("Note was deleted!"));
 }
 
+async function updateNote(updatedNote) {
+  const notes = await getNotes();
+
+  const newNotes = notes.map((note) => {
+    if (note.id === updatedNote.id) {
+      note.title = updatedNote.title;
+    }
+  });
+
+  await fs.writeFile(notesPath, JSON.stringify(notes));
+  console.log(chalk.bgYellow(`Note has been updated.`));
+}
+
 async function getNotes() {
   const notesJSON = await fs.readFile(notesPath, { encoding: "utf-8" });
   const notes = JSON.parse(notesJSON);
@@ -46,7 +59,9 @@ async function printNotes() {
 }
 
 module.exports = {
-  addNote,
-  removeNote,
   printNotes,
+  getNotes,
+  addNote,
+  updateNote,
+  removeNote,
 };
